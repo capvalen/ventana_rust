@@ -1,5 +1,7 @@
 use eframe::egui;
 use winit::dpi::LogicalPosition;
+#[cfg(target_os = "linux")]
+use winit::platform::x11::EventLoopBuilderExtX11 as _;
 
 fn cargar_icono() -> egui::IconData {
 	eframe::icon_data::from_png_bytes(include_bytes!("../assets/cut-fondo.png"))
@@ -7,12 +9,20 @@ fn cargar_icono() -> egui::IconData {
 }
 
 fn main() -> eframe::Result {
-	let options = eframe::NativeOptions {
+	let mut options = eframe::NativeOptions {
 		viewport: egui::ViewportBuilder::default()
-			.with_inner_size([330.0, 210.0])
+			.with_inner_size([350.0, 210.0])
 			.with_icon(cargar_icono()),
 		..Default::default()
 	};
+	// En Wayland los clientes no pueden posicionar su propia ventana.
+	// Forzamos X11 (XWayland) en Linux para que se respete la posición.
+	#[cfg(target_os = "linux")]
+	{
+		options.event_loop_builder = Some(Box::new(|builder| {
+			builder.with_x11();
+		}));
+	}
 	eframe::run_native(
 		"Ventana auxiliar",
 		options,
@@ -53,6 +63,7 @@ impl eframe::App for App {
 				let mut id_multilinea = None;
 				ui.horizontal(|ui| {
 					let salida = egui::TextEdit::multiline(&mut self.nombre)
+						.desired_width(f32::INFINITY)
 						.desired_rows(5)
 						.margin(egui::Margin::same(8))
 						.show(ui);
