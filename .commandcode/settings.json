@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(~/.cargo/bin/cargo:*)",
+      "Shell(grep -rn \"copy_text\" ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-0.38.1/src/ui.rs ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-0.38.1/src/ui*.rs 2>/dev/null; grep -rn \"copy_text\" ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-0.38.1/src/data/ ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-0.38.1/src/util/ 2>/dev/null | head)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
